@@ -1,27 +1,19 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>周末灵感清单</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周末灵感清单：雨天版</title>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#f7efe2;color:#26323f}
-main{width:min(680px,90vw);padding:42px;border-radius:28px;background:#fffaf1;box-shadow:0 18px 60px #b7853c33;text-align:center}
-h1{margin:0 0 8px;font-size:42px}p{line-height:1.7}.card{margin:28px auto;padding:28px;border:2px dashed #e0a02f;border-radius:20px;font-size:30px;font-weight:700;min-height:70px;display:grid;place-items:center;background:#fff}
-button{border:0;border-radius:999px;padding:14px 26px;font-size:18px;background:#f05a28;color:white;cursor:pointer}button:hover{filter:brightness(.94)}.todo{color:#85725d;font-size:14px}
+body{margin:0;min-height:100vh;display:grid;place-items:center;font-family:system-ui,-apple-system,"PingFang SC",sans-serif;background:#e7f0f5;color:#243442}main{width:min(700px,92vw);padding:42px;border-radius:28px;background:#fbfdff;box-shadow:0 18px 60px #315f7c33;text-align:center}h1{margin:0 0 8px;font-size:40px}.card{margin:28px auto;padding:28px;border:2px dashed #4d8fb7;border-radius:20px;font-size:29px;font-weight:700;min-height:76px;display:grid;place-items:center;background:white}button,.toggle{border-radius:999px;padding:13px 24px;font-size:17px}button{border:0;background:#2c79ad;color:white;cursor:pointer}.toggle{display:inline-block;margin-left:10px;background:#dcebf3}.todo{color:#6f7f8b;font-size:14px}
 </style>
 </head>
-<body>
-<main>
-<h1>周末灵感清单</h1>
-<p>不知道周末做什么，就抽一张。现在只有晴天版，雨天版还没写完。</p>
+<body><main>
+<h1>周末灵感清单</h1><p>晴天出门，雨天也有事做。同一张不会连续出现。</p>
 <div class="card" id="out">点下面抽一张</div>
-<button id="pick">抽一个周末</button>
-<p class="todo">TODO：雨天备选 / 不重复抽取 / 生成分享文案</p>
-</main>
-<script>
-const ideas=['去河边骑一小时车','找一家没吃过的面馆','去公园拍九张光影','在家做一壶柠檬茶','给好朋友手写一张卡片','去图书馆待一个下午','整理阳台并种一盆薄荷','随机坐三站公交再散步回家'];
-document.getElementById('pick').onclick=()=>{document.getElementById('out').textContent=ideas[Math.floor(Math.random()*ideas.length)]};
-</script>
-</body>
-</html>
+<button id="pick">抽一个周末</button><label class="toggle"><input id="rain" type="checkbox"> 雨天模式</label>
+<p class="todo">还没做：生成一句可以复制去分享的文案</p>
+</main><script>
+const sunny=['去河边骑一小时车','找一家没吃过的面馆','去公园拍九张光影','给好朋友手写一张卡片','去图书馆待一个下午','整理阳台并种一盆薄荷','随机坐三站公交再散步回家'];
+const rainy=['在家做一壶柠檬茶','看一部老电影并写三句感想','整理手机相册','跟着视频做二十分钟拉伸','给下周列一张采购清单','尝试做一道没做过的汤','把书桌重新布置一下'];let last='';
+document.getElementById('pick').onclick=()=>{const rain=document.getElementById('rain').checked;const pool=rain?sunny.concat(rainy):sunny;let s='';do{s=pool[Math.floor(Math.random()*pool.length)]}while(pool.length>1&&s===last);last=s;document.getElementById('out').textContent=s};
+</script></body></html>

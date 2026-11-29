@@ -1,0 +1,23 @@
+{
+ "version": 1,
+ "hub": "LCYLYM/pass-the-fire",
+ "seed": "weekend-spark-test",
+ "base": "R-001",
+ "kind": "continue",
+ "title": "雨天备选和不重复抽取",
+ "by": "阿柚",
+ "wish_by": "生鱼安乐",
+ "fills": "想加雨天备选项",
+ "form": "网页",
+ "license": "MIT",
+ "source": {
+  "branch": "main"
+ },
+ "issue": {
+  "host": "github",
+  "repo": "LCYLYM/pass-the-fire",
+  "number": 2
+ },
+ "base_commit": "9039bad58e2440db325fd2a9033d9b7fd4c853a3",
+ "id": null
+}
